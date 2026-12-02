@@ -97,7 +97,8 @@
       ? `<${tag} class="${cls}">${items.map((t) => `<li>${esc(t)}</li>`).join("")}</${tag}>` : "";
 
     const fill = (i) => {
-      const s = skills[i], prev = skills[i - 1], next = skills[i + 1], P = D.passoff;
+      const s = skills[i], prev = skills[i - 1], next = skills[i + 1];
+      const focus = (s.focus || []).filter(Boolean);
       panel.innerHTML = `
         <div class="sheet-grab" aria-hidden="true"><span></span></div>
         <div class="sheet-head">
@@ -110,12 +111,7 @@
         <div class="sheet-body">
           <div class="sheet-video"></div>
           ${s.counts ? `<p class="sheet-counts"><span>Counts</span>${esc(s.counts)}</p>` : ""}
-          ${s.tips ? `<section><h3>What to focus on</h3>${list(s.tips, "tips", "ol")}</section>` : ""}
-          ${s.mistakes ? `<section><h3>Common mistakes</h3>${list(s.mistakes, "mistakes")}</section>` : ""}
-          ${s.check ? `<section><h3>Check your video</h3><p class="sheet-sub">Film yourself, then watch it back with these in mind.</p>
-            <ul class="checks">${s.check.map((t, j) => `<li><label><input type="checkbox"><span>${esc(t)}</span></label></li>`).join("")}</ul></section>` : ""}
-          ${!s.tips && !s.mistakes && !s.check ? `<p class="sheet-sub">Notes for this skill are coming soon. Watch the video and ask your section tech if you have questions.</p>` : ""}
-          ${P ? `<details class="passoff"><summary>${esc(P.title)}</summary>${list(P.steps, "steps")}</details>` : ""}
+          <section><h3>What to focus on</h3>${focus.length ? list(focus, "tips", "ol") : `<p class="sheet-soon">Coming soon</p>`}</section>
           <nav class="sheet-nav" aria-label="More skills">
             ${prev ? `<button type="button" data-go="${i - 1}"><small>Previous</small>${esc(prev.name)}</button>` : "<span></span>"}
             ${next ? `<button type="button" data-go="${i + 1}" class="next"><small>Next</small>${esc(next.name)}</button>` : ""}
