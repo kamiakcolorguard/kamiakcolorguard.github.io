@@ -162,3 +162,5 @@ h1,h2,h3{font-family:Newsreader,"Iowan Old Style",Georgia,serif;font-weight:300;
 }
 @media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
 @media(max-width:600px){.tile{min-height:0;gap:18px}.tile h3{font-size:36px}}
+.tile .glyph{width:64px;height:64px;color:var(--silver);filter:drop-shadow(0 6px 14px rgba(0,0,0,.45));opacity:.92}
+@media(max-width:600px){.tile .glyph{width:52px;height:52px}}

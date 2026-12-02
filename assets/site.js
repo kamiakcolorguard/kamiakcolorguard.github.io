@@ -4,11 +4,12 @@
   const page = document.body.dataset.page;
 
   const ICONS = {
-    flag: '<path d="M5 21V3"/><path d="M5 4c4-2 7 2 11 0v9c-4 2-7-2-11 0"/>',
-    rifle: '<path d="M4 20 18 6"/><path d="M15 3l6 6"/><path d="M7 14l3 3"/>',
-    sabre: '<path d="M5 19 19 5"/><path d="M16 4l4 4"/><path d="M4 16l4 4"/><path d="M3 21l2-2"/>',
-    dance: '<circle cx="13" cy="4" r="2"/><path d="M13 7v6l4 7"/><path d="M13 13l-5 7"/><path d="M8 9l5-2 5 3"/>'
+    flag: '<path d="M17.2 60.5 26.6 6.2l2.2.4-9.4 54.3z"/><path d="M26.9 7.5c6-2.6 10.4-.4 15.3 1.4 4.4 1.6 9 2.4 14.6.3-2.3 5.1-3.4 10.6-3.6 16.4-5.6 2-10.2 1.2-14.6-.4-4.9-1.8-9.3-3.9-15.1-1.4z"/>',
+    rifle: '<g transform="rotate(-45 32 32)"><path d="M-2 29h37.5l2.5-2h25.5l2.5 1.4v4.4l-2.5 1.2H38.8L36 32.2H25l-2.6 2.4H14l-3.8 5H1.4C-.6 39.6-2 38.2-2 36.2z"/><path d="M13.6 35.4c9.2 4.4 19.2 4.6 29.4.6l.6 1.3c-10.4 4.2-20.8 4-30.5-.6z"/><rect x="44" y="25.6" width="4" height="1.6" rx=".5"/></g>',
+    sabre: '<path d="M49.5 2.5c1.6 15.6-5.8 30.6-19.6 40.4l-3.2-3C39.6 30.4 47 17.4 49.5 2.5z"/><path d="M24.3 37.8l7.6 7.2-1.6 1.6-7.6-7.2z"/><path d="M27.2 43.6l2.6 2.4-9.6 10.2c-.8.9-2.2.9-3.1.1-.9-.8-.9-2.2-.1-3.1z"/><path d="M23.4 39.2c-4.6 4.6-7.6 9.8-7.8 13.6-.2 3.2 1.4 5.2 4.4 5.4 3.8.2 8.6-2.8 13.2-7.4l-1.8-1.8c-3.8 3.8-7.8 6.4-10.8 6.4-1.6 0-2.4-1-2.3-2.8.2-3 2.8-7.4 6.8-11.6z"/>',
+    dance: '<circle cx="30" cy="9.5" r="4.4"/><path d="M27.6 15.4c2.4-.8 4.8.5 5.4 3l2.6 10.4 3.4 12-2.2 18.6c-.2 1.4-1.4 2.4-2.8 2.2-1.4-.2-2.4-1.4-2.2-2.8l1.8-15.8-1.6-5.4-19.8 6.6c-1.3.4-2.7-.3-3.1-1.6-.4-1.3.3-2.7 1.6-3.1l17.2-5.8-1.4-6-11 8.2c-1.1.8-2.6.6-3.4-.5-.8-1.1-.6-2.6.5-3.4l13-9.8z"/><path d="M33.2 19.6l12.6-9.2c1.1-.8 2.6-.6 3.4.5.8 1.1.6 2.6-.5 3.4l-14 10.2z"/>'
   };
+  const glyph = (id) => `<svg class="glyph" viewBox="0 0 64 64" aria-hidden="true" fill="currentColor">${ICONS[id] || ""}</svg>`;
   const svg = (paths, size = 26) => `<svg width="${size}" height="${size}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${paths}</svg>`;
   const PLAY = '<svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg>';
 
@@ -59,6 +60,7 @@
     tilesEl.innerHTML = D.equipment.map((e) => {
       const n = countSkills(e);
       return `<a class="tile" href="equipment.html?e=${e.id}">
+        ${glyph(e.id)}
         <div><h3>${esc(e.name)}</h3><p>${esc(e.blurb)}</p></div>
         <div class="meta${n ? "" : " soon"}">${n ? `${n} skills<span aria-hidden="true">→</span>` : "Coming soon"}</div>
       </a>`;
