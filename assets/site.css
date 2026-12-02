@@ -235,3 +235,23 @@ h1,h2,h3{font-family:Newsreader,"Iowan Old Style",Georgia,serif;font-weight:300;
 .install p b{display:block;color:var(--ink);font-weight:600}
 .install .btn{min-height:42px;padding:0 18px;font-size:14px}
 .install .x{flex:none;width:36px;height:36px;border:0;border-radius:50%;background:rgba(255,255,255,.08);color:var(--soft);font-size:20px;line-height:1;cursor:pointer}
+
+/* home: show of the month */
+.sotm{padding:8px 0 24px}
+.sotm[hidden]{display:none}
+.sotm-card{padding:28px;border-radius:var(--r-lg)}
+.sotm-top{display:flex;flex-wrap:wrap;gap:32px;align-items:flex-start}
+.sotm-top .player{flex:3 1 420px}
+.sotm-txt{flex:2 1 300px}
+.sotm-txt h2{margin:6px 0 0;font-size:clamp(34px,5vw,48px);line-height:1.05}
+.sotm-sub{margin:8px 0 0;font-size:15px;color:var(--lilac)}
+.sotm-sub em{font-family:Newsreader,Georgia,serif;font-size:19px;font-weight:300}
+.sotm-lede{margin:16px 0 0;color:var(--soft);font-size:15px}
+.sotm-about{margin:14px 0 0;padding-top:14px;border-top:1px solid rgba(255,255,255,.1);font-size:16px}
+.sotm-notes{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:12px;margin-top:24px}
+.sotm-note{padding:18px 20px;border-radius:var(--r-md);background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.1)}
+.sotm-note h3{margin:0 0 10px;font-size:22px}
+.sotm-note ul{margin:0;padding:0 0 0 18px;font-size:15px;line-height:1.55}
+.sotm-note li{margin-bottom:8px}
+.sotm-note li::marker{color:var(--sand)}
+@media(max-width:600px){.sotm-card{padding:14px}.sotm-top{gap:20px}.sotm-txt{padding:0 8px}.sotm-notes{margin-top:18px}.sotm-note{padding:16px 18px}}

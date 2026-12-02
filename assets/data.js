@@ -11,8 +11,33 @@
     focus     what to focus on, a list of short points
   Example: focus: ["Keep the flag flat to the front.", "Catch on 2&."]
   While focus is empty, the panel shows "Coming soon" in that spot.
+
+  SHOW OF THE MONTH (home page)
+  Once a month, fill in showOfTheMonth below. The section stays hidden
+  on the home page until "video" has a YouTube link in it. Any note
+  left empty ("" or []) is simply left off the page.
+    label      the section name shown above the show
+    month      e.g. "January 2027"
+    guard      the guard's name
+    show       the show's title
+    year       the year it was performed, e.g. "2019"
+    video      the YouTube link
+    about      a short paragraph: why we picked it, history, why it matters
+    lookFor    things to watch for, a list of short points
+    favorites  staff favorite moments, a list (timestamps like "2:15" help)
 */
 window.KCG = {
+  showOfTheMonth: {
+    label: "Show of the month",
+    month: "",
+    guard: "",
+    show: "",
+    year: "",
+    video: "",
+    about: "",
+    lookFor: [],
+    favorites: []
+  },
   equipment: [
     {
       id: "flag",
