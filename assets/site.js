@@ -16,11 +16,11 @@
   const nav = [["index.html", "Home", "home"], ["library.html", "Technique Library", "library"], ["staff.html", "Staff", "staff"]];
   const current = ["equipment", "block"].includes(page) ? "library" : page;
   document.getElementById("top").innerHTML = `
-    <div class="wrap">
+    <div class="wrap"><div class="top-inner">
       <a class="brand" href="index.html"><img src="assets/knight-shield.png" alt="Kamiak Knights shield"><span>Kamiak Color Guard</span></a>
       <button class="menu-btn" aria-label="Open menu" aria-expanded="false" aria-controls="nav">${svg('<path d="M4 7h16M4 12h16M4 17h16"/>', 22)}</button>
       <nav class="nav" id="nav">${nav.map(([h, l, k]) => `<a href="${h}"${k === current ? ' aria-current="page"' : ""}>${l}</a>`).join("")}</nav>
-    </div>`;
+    </div></div>`;
   const mb = document.querySelector(".menu-btn"), nv = document.getElementById("nav");
   mb.addEventListener("click", () => { const o = nv.classList.toggle("open"); mb.setAttribute("aria-expanded", o); });
 
