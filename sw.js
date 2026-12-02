@@ -8,9 +8,9 @@ const CORE = [
   "/index.html",
   "/library.html",
   "/equipment.html",
-  "/assets/site.css?v=9",
-  "/assets/site.js?v=9",
-  "/assets/data.js?v=9",
+  "/assets/site.css?v=11",
+  "/assets/site.js?v=11",
+  "/assets/data.js?v=11",
   "/assets/knight-shield.png",
   "/assets/icons/icon-192.png"
 ];
