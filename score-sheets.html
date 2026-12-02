@@ -29,8 +29,6 @@
 .halves{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:12px;margin-top:22px}
 .halves h3{margin:0;font-size:26px}
 .halves p{margin:8px 0 0;color:var(--soft)}
-.halves .you{border-color:rgba(216,195,165,.45)}
-.halves .you h3::after{content:"Yours";margin-left:10px;padding:2px 10px;border-radius:999px;font:500 12px Inter,sans-serif;vertical-align:middle;color:var(--aub);background:var(--sand)}
 .boxes{list-style:none;margin:22px 0 0;padding:0;display:flex;flex-direction:column;gap:8px}
 .boxes li{display:flex;gap:16px;align-items:flex-start;padding:16px 18px;border-radius:var(--r-md)}
 .boxes .n{flex:none;width:40px;height:40px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-family:Newsreader,Georgia,serif;font-size:22px;background:rgba(255,255,255,.1);border:1px solid var(--edge-hi)}
@@ -40,6 +38,7 @@
 .cap{scroll-margin-top:96px}
 .cap .tag{display:inline-block;font-size:14px;font-weight:500;color:var(--sand)}
 .cap h3{margin:18px 0 6px;font:600 15px Inter,sans-serif;color:var(--lilac)}
+.cap h2{margin:0 0 10px}
 .cap p{margin:0;color:var(--soft)}
 .cap ul{margin:0;padding-left:20px;color:var(--soft)}
 .cap li{margin:6px 0}
@@ -58,109 +57,100 @@
   <div class="wrap">
     <a class="back" href="index.html"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 18l-6-6 6-6"/></svg>Home</a>
     <h1>Score sheets</h1>
-    <p>What the judges are actually looking for, in plain words, and what you can do about it at practice.</p>
+    <p>What WGI A Class judges look for on each score sheet, and how that connects to what we work on at practice.</p>
   </div>
 </section>
 <div class="wrap">
 <div class="primer">
 
-  <div class="sketch">Outline sketch for staff review. Equipment is written out as a sample; the other three captions show the planned points.</div>
+  <div class="sketch">Draft for staff review. The Equipment section is fully written, and the other three sections are outlines for now.</div>
 
   <section>
-    <div class="eyebrow">Start here</div>
-    <h2>Four judges, one show</h2>
-    <p class="lede">At a WGI show, four judges each watch the guard through a different lens. Tap one to jump to it.</p>
+    <h2>The four captions</h2>
+    <p class="lede">At WGI shows, the guard is scored on four sheets, each with its own judge. Tap a caption to go to its section.</p>
     <div class="jump">
-      <a class="pcard" href="#equipment"><strong>Equipment</strong><span>Flag, rifle and sabre, up close</span></a>
-      <a class="pcard" href="#movement"><strong>Movement</strong><span>Your body, with and without equipment</span></a>
-      <a class="pcard" href="#design"><strong>Design analysis</strong><span>How the show is built, and how cleanly you perform it</span></a>
-      <a class="pcard" href="#effect"><strong>General effect</strong><span>How the show feels from the stands</span></a>
+      <a class="pcard" href="#equipment"><strong>Equipment</strong><span>Flag, rifle and sabre work</span></a>
+      <a class="pcard" href="#movement"><strong>Movement</strong><span>Body work, with and without equipment</span></a>
+      <a class="pcard" href="#design"><strong>Design analysis</strong><span>How the show is built and how cleanly it's performed</span></a>
+      <a class="pcard" href="#effect"><strong>General effect</strong><span>How the show comes across to the audience</span></a>
     </div>
   </section>
 
   <section>
-    <div class="eyebrow">The big idea</div>
-    <h2>Every sheet has two halves</h2>
-    <p class="lede">Each judge scores two things, out of 100 each. One is about what the staff wrote. The other is about how well you perform it, and that half belongs to you.</p>
+    <h2>How each sheet is split</h2>
+    <p class="lede">Every sheet is divided into two parts, and each part is scored out of 100. Members have the most control over the second part, which is a big reason so much of rehearsal goes to technique.</p>
     <div class="halves">
-      <div class="pcard"><h3>What's in the show</h3><p>The variety and difficulty of the work. The sheets call it vocabulary, composition or repertoire.</p></div>
-      <div class="pcard you"><h3>How well it's done</h3><p>Uniformity, training, stamina, recovery and performance. The sheets call it excellence or performance effect.</p></div>
+      <div class="pcard"><h3>The show</h3><p>How much variety and difficulty the staff wrote into the show. Depending on the sheet, this part is called vocabulary, composition or repertoire.</p></div>
+      <div class="pcard"><h3>The performance</h3><p>How cleanly and consistently the guard performs that material, including training, stamina and recovery from drops. The sheets call this part excellence or performance effect.</p></div>
     </div>
   </section>
 
   <section>
-    <div class="eyebrow">How judges rank</div>
     <h2>The five boxes</h2>
-    <p class="lede">Every line on the sheet is judged as a question of how often, and how many of you. Here's what each box sounds like from the floor.</p>
+    <p class="lede">Judges place each part of the sheet in one of five boxes. Moving up depends on how many members do something well and for how much of the show.</p>
     <ol class="boxes">
-      <li class="pcard"><span class="n">1</span><div><b>Seldom experiences</b><span>The skill is barely there yet.</span></div></li>
-      <li class="pcard"><span class="n">2</span><div><b>Rarely discovers</b><span>Some of us can do it, some of the time.</span></div></li>
-      <li class="pcard"><span class="n">3</span><div><b>Sometimes knows</b><span>We know it, but it changes from person to person.</span></div></li>
-      <li class="pcard"><span class="n">4</span><div><b>Frequently understands</b><span>Most of us, most of the time.</span></div></li>
-      <li class="pcard"><span class="n">5</span><div><b>Always applies</b><span>All of us, all the time, even under pressure.</span></div></li>
+      <li class="pcard"><span class="n">1</span><div><b>Seldom experiences</b><span>The skill rarely shows up in the show.</span></div></li>
+      <li class="pcard"><span class="n">2</span><div><b>Rarely discovers</b><span>A few members can do it some of the time.</span></div></li>
+      <li class="pcard"><span class="n">3</span><div><b>Sometimes knows</b><span>The guard knows it, but it looks different from person to person.</span></div></li>
+      <li class="pcard"><span class="n">4</span><div><b>Frequently understands</b><span>Most members do it well for most of the show.</span></div></li>
+      <li class="pcard"><span class="n">5</span><div><b>Always applies</b><span>Everyone does it well for the whole show.</span></div></li>
     </ol>
   </section>
 
   <section class="cap pcard" id="equipment">
-    <span class="tag">Equipment</span>
-    <h2>Same method, same plane, same time</h2>
-    <h3>What the judge asks</h3>
-    <p>How much range and variety is in the flag, rifle and sabre work, and how well do the performers understand and apply equipment principles?</p>
-    <h3>At practice, this means</h3>
+    <h2>Equipment</h2>
+    <p>The equipment judge looks at how much variety there is in the flag, rifle and sabre work, and how well members understand and apply equipment technique.</p>
+    <h3>What this looks like at practice</h3>
     <ul>
-      <li><b>Match the method, not just the count.</b> Uniformity is read in hand position, plane and release height, so spin like the person next to you, not just at the same time.</li>
-      <li><b>Your body is part of this score.</b> The sheet credits body development that supports the equipment, so posture, plié and core under a toss all count.</li>
-      <li><b>Make speed and weight visible.</b> A toss that floats and a hit that stops dead should look different. That's what "space, time, weight and flow" means.</li>
-      <li><b>Recover fast.</b> The top box says "quick recovery from infrequent breaks." Practice picking up and rejoining in tempo.</li>
+      <li>Uniformity covers method as well as timing. The judge compares hand positions, planes and release heights across the floor, so those details get drilled until everyone matches.</li>
+      <li>The sheet gives credit for body development that supports the equipment. Posture, plié and a strong core under a toss all count toward this score.</li>
+      <li>The sheet asks for a range of space, time, weight and flow. A toss that floats should look different from a hit that stops sharply.</li>
+      <li>The top box describes "quick recovery from infrequent breaks and flaws." When something drops, get it back and rejoin the count as quickly as you can.</li>
     </ul>
-    <h3>Where it starts in the library</h3>
-    <p>Level 1 is where clean, matched fundamentals come from. Level 2 and Level 3 add the range of skills.</p>
+    <h3>Where this starts in the library</h3>
+    <p>Level 1 builds the clean, matched fundamentals this score depends on. Level 2 and Level 3 add more variety and difficulty.</p>
   </section>
 
   <section class="cap pcard" id="movement">
-    <span class="tag">Movement</span>
-    <h2>Your body is the instrument</h2>
+    <h2>Movement</h2>
     <ul>
-      <li><b>Centering and alignment</b> that stay consistent across the whole floor</li>
-      <li><b>Moving through space with ease,</b> including travel and staging spots</li>
-      <li><b>Body that supports the equipment</b> instead of fighting it</li>
-      <li><b>Breath, tension and rotation</b> as tools, plus stamina to the final pose</li>
+      <li>Centering and body alignment that stay consistent across the floor</li>
+      <li>Moving through space with ease, including travel between staging spots</li>
+      <li>Body work that supports the equipment</li>
+      <li>Use of breath, muscle tension, flexion and rotation, and stamina through the end of the show</li>
     </ul>
     <span class="draft">Outline</span>
   </section>
 
   <section class="cap pcard" id="design">
-    <span class="tag">Design analysis</span>
-    <h2>Spacing, lines and timing</h2>
+    <h2>Design analysis</h2>
     <ul>
-      <li><b>What the staff builds:</b> forms, transitions, equipment changes, how it fits the music</li>
-      <li><b>What you control:</b> spacing, line, timing and facing in every set</li>
-      <li><b>Style</b> held the same way by everyone, in equipment and movement</li>
-      <li><b>Detail and nuance,</b> the small choices that make a picture more than a picture</li>
+      <li>The staff's design: forms, transitions, equipment changes and how the show fits the music</li>
+      <li>Spacing, line, timing and facing in every set, which members control</li>
+      <li>Everyone performing the same style in equipment and movement</li>
+      <li>Characteristics, detail and nuance, in the sheet's own wording</li>
     </ul>
     <span class="draft">Outline</span>
   </section>
 
   <section class="cap pcard" id="effect">
-    <span class="tag">General effect</span>
-    <h2>Make the audience feel it</h2>
+    <h2>General effect</h2>
     <ul>
-      <li><b>Character and role</b> held from the first count to the last</li>
-      <li><b>Delivering the big moments</b> the show is built around</li>
-      <li><b>Engaging the audience</b> instead of performing to the floor</li>
-      <li><b>Mood and visual musicality,</b> showing the music, not just counting it</li>
+      <li>Holding a character or role for the whole show</li>
+      <li>Delivering the moments the show is designed around</li>
+      <li>Engaging the audience through a range of effects</li>
+      <li>Sustaining the mood and showing the music visually</li>
     </ul>
     <span class="draft">Outline</span>
   </section>
 
   <section>
-    <div class="eyebrow">Words you'll hear</div>
-    <h2>Score sheet vocabulary</h2>
+    <h2>Terms on the sheets</h2>
     <dl class="words">
-      <div class="pcard"><dt>Space, time, weight, flow</dt><dd>Where it goes, how fast, how heavy or light, and how smooth or sharp.</dd></div>
-      <div class="pcard"><dt>Blend</dt><dd>Equipment and body working as one move, not one after the other.</dd></div>
-      <div class="pcard"><dt>Breaks and recovery</dt><dd>Drops, bobbles and how quickly you get back in.</dd></div>
-      <div class="pcard"><dt>Uniformity</dt><dd>Everyone doing it the same way, not only at the same time.</dd></div>
+      <div class="pcard"><dt>Space, time, weight and flow</dt><dd>Where a move goes, how fast it is, how heavy or light it looks, and whether it's smooth or sharp.</dd></div>
+      <div class="pcard"><dt>Blend</dt><dd>Equipment and body work combined into one phrase.</dd></div>
+      <div class="pcard"><dt>Breaks and recovery</dt><dd>Breaks are drops and bobbles. Recovery is how quickly you get back into the show.</dd></div>
+      <div class="pcard"><dt>Uniformity</dt><dd>Everyone using the same technique and the same timing.</dd></div>
     </dl>
   </section>
 
