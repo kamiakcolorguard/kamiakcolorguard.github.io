@@ -48,6 +48,15 @@
 .words dt{font-weight:600}
 .words dd{margin:6px 0 0;color:var(--soft);font-size:15px}
 .sketch{margin:0 0 8px;padding:14px 18px;border-radius:var(--r-md);border:1px dashed var(--sand);color:var(--sand);font-size:14px}
+.links{margin-top:6px;display:flex;flex-direction:column;gap:14px}
+.links .row b{display:block;font-size:14px;font-weight:500;color:var(--ink)}
+.links .row span{display:block;font-size:13px;color:var(--faint)}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:8px}
+.chips a{display:inline-flex;align-items:center;gap:8px;min-height:38px;padding:0 14px;border-radius:999px;font-size:14px;font-weight:500;background:rgba(255,255,255,.08);border:1px solid var(--edge);box-shadow:inset 0 1px 0 var(--edge-hi)}
+.chips a small{font-size:12px;color:var(--lilac);font-weight:500}
+.eqtabs{display:inline-flex;gap:2px;padding:4px;margin-top:4px;border-radius:999px;background:rgba(255,255,255,.07);border:1px solid var(--edge)}
+.eqtabs button{min-height:36px;padding:0 16px;border:0;border-radius:999px;background:transparent;color:var(--soft);font:500 14px Inter,sans-serif}
+.eqtabs button[aria-pressed=true]{background:var(--silver);color:var(--aub)}
 </style>
 </head>
 <body data-page="sheets">
@@ -107,8 +116,29 @@
       <li>The sheet asks for a range of space, time, weight and flow. A toss that floats should look different from a hit that stops sharply.</li>
       <li>The top box describes "quick recovery from infrequent breaks and flaws." When something drops, get it back and rejoin the count as quickly as you can.</li>
     </ul>
-    <h3>Where this starts in the library</h3>
-    <p>Level 1 builds the clean, matched fundamentals this score depends on. Level 2 and Level 3 add more variety and difficulty.</p>
+    <h3>Skills in the library that score here</h3>
+    <div class="eqtabs" role="group" aria-label="Equipment"><button type="button" aria-pressed="true">Flag</button><button type="button" aria-pressed="false">Rifle</button><button type="button" aria-pressed="false">Sabre</button></div>
+    <div class="links">
+      <div class="row"><b>How well it's done</b><span>Excellence half of the sheet</span>
+        <div class="chips">
+          <a href="equipment.html?e=flag#level-1">27 Points <small>Level 1</small></a>
+          <a href="equipment.html?e=flag#level-1">Drop Spins <small>Level 1</small></a>
+          <a href="equipment.html?e=flag#level-1">Thumb Flips <small>Level 1</small></a>
+          <a href="equipment.html?e=flag#level-1">Vertical Single <small>Level 1</small></a>
+          <a href="equipment.html?e=flag#level-1">Pop Toss Single <small>Level 1</small></a>
+        </div>
+      </div>
+      <div class="row"><b>What's in the show</b><span>Vocabulary half of the sheet</span>
+        <div class="chips">
+          <a href="equipment.html?e=flag#level-1">Peggy Spins <small>Level 1</small></a>
+          <a href="equipment.html?e=flag#level-1">Cones <small>Level 1</small></a>
+          <a href="equipment.html?e=flag#level-1">Pull Hits <small>Level 1</small></a>
+          <a href="equipment.html?e=flag#level-2">Vertical Double <small>Level 2</small></a>
+          <a href="equipment.html?e=flag#level-2">J Single <small>Level 2</small></a>
+          <a href="equipment.html?e=flag#level-3">Spin Medley <small>Level 3</small></a>
+        </div>
+      </div>
+    </div>
   </section>
 
   <section class="cap pcard" id="movement">
