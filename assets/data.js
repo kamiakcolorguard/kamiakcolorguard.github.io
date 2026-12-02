@@ -112,12 +112,5 @@ window.KCG = {
       blurb: "Body and movement fundamentals",
       levels: { 1: [], 2: [], 3: [] }
     }
-  ],
-
-  block: {
-    name: "The KCG Block",
-    blurb: "The technique warm-up the whole guard runs together at every rehearsal. Learn it from memory with clean planes, counts and checkpoints.",
-    front: "",
-    side: ""
-  }
+  ]
 };
