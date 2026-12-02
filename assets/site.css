@@ -14,13 +14,25 @@
 }
 *{box-sizing:border-box;min-width:0}
 html{scroll-padding-top:96px;background:var(--night)}
-body{margin:0;min-height:100vh;color:var(--ink);font:16px/1.6 Inter,-apple-system,BlinkMacSystemFont,"SF Pro Text","Segoe UI",sans-serif;-webkit-font-smoothing:antialiased;overflow-x:clip;
-  background:
+body{margin:0;min-height:100vh;color:var(--ink);font:16px/1.6 Inter,-apple-system,BlinkMacSystemFont,"SF Pro Text","Segoe UI",sans-serif;-webkit-font-smoothing:antialiased;overflow-x:clip}
+/* the wallpaper: two fixed layers behind everything, so it stays put while the glass scrolls
+   (fixed layers instead of background-attachment, which iPhones ignore).
+   ::before is the aubergine light, ::after is a faint drill chart, a different set on each page */
+body::before,body::after{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none}
+body::before{background:
     radial-gradient(60vw 50vw at 85% -10%, rgba(185,168,230,.28), transparent 60%),
     radial-gradient(55vw 45vw at -10% 35%, rgba(75,46,131,.75), transparent 65%),
     radial-gradient(45vw 40vw at 70% 85%, rgba(216,195,165,.16), transparent 60%),
-    linear-gradient(180deg, var(--aub) 0%, var(--night) 70%);
-  background-attachment:fixed}
+    linear-gradient(180deg, var(--aub) 0%, var(--night) 70%)}
+body::after{background:url(drill/home.svg) center top/cover no-repeat;
+  -webkit-mask-image:linear-gradient(180deg,#000 55%,rgba(0,0,0,.5));mask-image:linear-gradient(180deg,#000 55%,rgba(0,0,0,.5))}
+[data-page=library]::after{background-image:url(drill/library.svg)}
+[data-page=equipment]::after,[data-set=flag]::after{background-image:url(drill/flag.svg)}
+[data-set=rifle]::after{background-image:url(drill/rifle.svg)}
+[data-set=sabre]::after{background-image:url(drill/sabre.svg)}
+[data-set=dance]::after{background-image:url(drill/dance.svg)}
+[data-page=sheets]::after{background-image:url(drill/sheets.svg)}
+[data-page=staff]::after{background-image:url(drill/staff.svg)}
 a{color:inherit;text-decoration:none}
 img{max-width:100%}
 h1,h2,h3{font-family:Newsreader,"Iowan Old Style",Georgia,serif;font-weight:300;letter-spacing:-.01em;text-wrap:balance}

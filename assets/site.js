@@ -73,6 +73,7 @@
   if (page === "equipment") {
     const id = new URLSearchParams(location.search).get("e") || "flag";
     const eq = D.equipment.find((x) => x.id === id) || D.equipment[0];
+    document.body.dataset.set = eq.id; /* picks this equipment's drill chart wallpaper */
     document.title = `${eq.name} | KCG Technique Library`;
     document.getElementById("eq-name").textContent = eq.name;
 
