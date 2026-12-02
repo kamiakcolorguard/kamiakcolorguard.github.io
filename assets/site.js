@@ -78,11 +78,116 @@
 
     const tabs = document.querySelectorAll(".levels button");
     const groupsEl = document.getElementById("groups");
+    const slug = (s) => String(s).toLowerCase().replace(/&/g, "and").replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "");
+    const wide = window.matchMedia("(min-width: 960px)");
+    let level = 0, skills = [], openIdx = -1, pushed = false, lastFocus = null;
 
-    const render = (level) => {
-      tabs.forEach((t) => t.setAttribute("aria-selected", t.dataset.level == level));
-      const skills = eq.levels[level] || [];
-      if (!skills.length) { groupsEl.innerHTML = `<div class="empty-state">Level ${level} ${esc(eq.name.toLowerCase())} videos are coming soon.</div>`; return; }
+    /* the skill panel: a side panel on wide screens, a bottom sheet on phones */
+    const scrim = document.createElement("div");
+    scrim.className = "sheet-scrim";
+    const panel = document.createElement("aside");
+    panel.className = "sheet";
+    panel.id = "skill-panel";
+    panel.setAttribute("role", "dialog");
+    panel.setAttribute("aria-labelledby", "sheet-title");
+    panel.hidden = scrim.hidden = true;
+    document.body.append(scrim, panel);
+
+    const list = (items, cls, tag = "ul") => items && items.length
+      ? `<${tag} class="${cls}">${items.map((t) => `<li>${esc(t)}</li>`).join("")}</${tag}>` : "";
+
+    const fill = (i) => {
+      const s = skills[i], prev = skills[i - 1], next = skills[i + 1];
+      const focus = (s.focus || []).filter(Boolean);
+      panel.innerHTML = `
+        <div class="sheet-grab" aria-hidden="true"><span></span></div>
+        <div class="sheet-head">
+          <div>
+            <div class="sheet-eyebrow">${esc(eq.name)} · Level ${level} · ${esc(s.group)}</div>
+            <h2 id="sheet-title">${esc(s.name)}</h2>
+          </div>
+          <button type="button" class="sheet-close" aria-label="Close">${svg('<path d="M6 6l12 12M18 6L6 18"/>', 20)}</button>
+        </div>
+        <div class="sheet-body">
+          <div class="sheet-video"></div>
+          ${s.counts ? `<p class="sheet-counts"><span>Counts</span>${esc(s.counts)}</p>` : ""}
+          <section><h3>What to focus on</h3>${focus.length ? list(focus, "tips", "ol") : `<p class="sheet-soon">Coming soon</p>`}</section>
+          <nav class="sheet-nav" aria-label="More skills">
+            ${prev ? `<button type="button" data-go="${i - 1}"><small>Previous</small>${esc(prev.name)}</button>` : "<span></span>"}
+            ${next ? `<button type="button" data-go="${i + 1}" class="next"><small>Next</small>${esc(next.name)}</button>` : ""}
+          </nav>
+        </div>`;
+      mountPlayer(panel.querySelector(".sheet-video"), s);
+      panel.querySelector(".sheet-close").addEventListener("click", close);
+      panel.querySelectorAll("[data-go]").forEach((b) => b.addEventListener("click", () => open(+b.dataset.go)));
+      panel.querySelector(".sheet-body").scrollTop = 0;
+      groupsEl.querySelectorAll(".skill").forEach((c) => {
+        const on = +c.dataset.i === i;
+        c.classList.toggle("active", on);
+        c.querySelector("button").setAttribute("aria-expanded", on);
+      });
+    };
+
+    const show = (i) => {
+      if (!skills[i]) return hide();
+      const wasOpen = openIdx >= 0;
+      openIdx = i;
+      fill(i);
+      if (!wasOpen) {
+        panel.hidden = scrim.hidden = false;
+        panel.setAttribute("aria-modal", !wide.matches);
+        document.body.classList.add("sheet-open");
+        requestAnimationFrame(() => requestAnimationFrame(() => document.body.classList.add("sheet-in")));
+        panel.querySelector(".sheet-close").focus({ preventScroll: true });
+      }
+    };
+    const hide = () => {
+      if (openIdx < 0) return;
+      openIdx = -1;
+      document.body.classList.remove("sheet-in");
+      groupsEl.querySelectorAll(".skill.active").forEach((c) => { c.classList.remove("active"); c.querySelector("button").setAttribute("aria-expanded", "false"); });
+      const done = () => { if (openIdx < 0) { panel.hidden = scrim.hidden = true; panel.innerHTML = ""; document.body.classList.remove("sheet-open"); } };
+      matchMedia("(prefers-reduced-motion: reduce)").matches ? done() : setTimeout(done, 320);
+      if (lastFocus && document.contains(lastFocus)) lastFocus.focus({ preventScroll: true });
+    };
+
+    /* the address bar tracks the open skill (#level-2/vertical-double), so the
+       phone's back button closes the panel and staff can share a link to one skill */
+    const open = (i) => {
+      const url = `#level-${level}/${slug(skills[i].name)}`;
+      if (openIdx < 0) { history.pushState({ sheet: 1 }, "", url); pushed = true; }
+      else history.replaceState(history.state, "", url);
+      show(i);
+    };
+    function close() {
+      if (pushed) { pushed = false; history.back(); }
+      else { history.replaceState(null, "", `#level-${level}`); hide(); }
+    }
+
+    scrim.addEventListener("click", close);
+    document.addEventListener("keydown", (e) => { if (e.key === "Escape" && openIdx >= 0) close(); });
+    wide.addEventListener("change", () => panel.setAttribute("aria-modal", !wide.matches));
+
+    /* swipe the sheet down to close it (phones) */
+    let y0 = null, dy = 0, t0 = 0;
+    panel.addEventListener("pointerdown", (e) => {
+      if (wide.matches || !e.target.closest(".sheet-grab, .sheet-head") || e.target.closest("button")) return;
+      y0 = e.clientY; dy = 0; t0 = Date.now(); panel.classList.add("dragging"); panel.setPointerCapture(e.pointerId);
+    });
+    panel.addEventListener("pointermove", (e) => { if (y0 === null) return; dy = Math.max(0, e.clientY - y0); panel.style.transform = `translateY(${dy}px)`; });
+    const endDrag = () => {
+      if (y0 === null) return;
+      y0 = null; panel.classList.remove("dragging"); panel.style.transform = "";
+      if (dy > 110 || (dy > 40 && dy / (Date.now() - t0) > 0.6)) close();
+    };
+    panel.addEventListener("pointerup", endDrag);
+    panel.addEventListener("pointercancel", endDrag);
+
+    const render = (lv) => {
+      level = lv;
+      tabs.forEach((t) => t.setAttribute("aria-selected", t.dataset.level == lv));
+      skills = eq.levels[lv] || [];
+      if (!skills.length) { groupsEl.innerHTML = `<div class="empty-state">Level ${lv} ${esc(eq.name.toLowerCase())} videos are coming soon.</div>`; return; }
       const groups = [];
       skills.forEach((s, i) => { let g = groups.find((x) => x.name === s.group); if (!g) groups.push(g = { name: s.group, items: [] }); g.items.push({ ...s, i }); });
       groupsEl.innerHTML = groups.map((g) => `
@@ -91,28 +196,33 @@
           <div class="cards">${g.items.map((s) => {
             const has = ytId(s.front) || ytId(s.side);
             return `<article class="skill" data-i="${s.i}">
-              <button type="button" aria-expanded="false" aria-controls="sk-${s.i}">
+              <button type="button" aria-expanded="false" aria-controls="skill-panel">
                 <span class="thumb"><span class="dot">${PLAY}</span><span class="tag">${has ? "2 views" : "Soon"}</span></span>
-                <span><span class="name">${esc(s.name)}</span><span class="focus" style="display:block">${esc(s.focus)}</span></span>
-                <span class="chev">${svg('<path d="M6 9l6 6 6-6"/>', 20)}</span>
+                <span class="name">${esc(s.name)}</span>
+                <span class="chev">${svg('<path d="M9 6l6 6-6 6"/>', 20)}</span>
               </button>
-              <div class="body" id="sk-${s.i}"></div>
             </article>`;
           }).join("")}</div>
         </section>`).join("");
-      groupsEl.querySelectorAll(".skill").forEach((card) => {
-        const btn = card.querySelector("button"), body = card.querySelector(".body");
-        btn.addEventListener("click", () => {
-          const open = card.classList.toggle("open");
-          btn.setAttribute("aria-expanded", open);
-          if (open) mountPlayer(body, skills[card.dataset.i]); else body.innerHTML = "";
-        });
+      groupsEl.querySelectorAll(".skill > button").forEach((btn) => {
+        btn.addEventListener("click", () => { lastFocus = btn; open(+btn.parentElement.dataset.i); });
       });
     };
 
-    const fromHash = () => { const m = location.hash.match(/^#level-([123])$/); return m ? +m[1] : 1; };
-    tabs.forEach((t) => t.addEventListener("click", () => { history.replaceState(null, "", "#level-" + t.dataset.level); render(+t.dataset.level); }));
-    window.addEventListener("hashchange", () => render(fromHash()));
-    render(fromHash());
+    const sync = () => {
+      const m = location.hash.match(/^#level-([123])(?:\/([\w-]+))?$/);
+      const lv = m ? +m[1] : 1, sk = m && m[2];
+      if (lv !== level) { hide(); render(lv); }
+      const i = sk ? skills.findIndex((s) => slug(s.name) === sk) : -1;
+      if (i >= 0) show(i); else hide();
+    };
+    tabs.forEach((t) => t.addEventListener("click", () => {
+      if (openIdx >= 0) hide();
+      pushed = false;
+      history.replaceState(null, "", "#level-" + t.dataset.level);
+      sync();
+    }));
+    window.addEventListener("popstate", () => { pushed = !!(history.state && history.state.sheet); sync(); });
+    sync();
   }
 }
