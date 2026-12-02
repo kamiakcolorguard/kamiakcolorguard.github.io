@@ -59,7 +59,6 @@
     tilesEl.innerHTML = D.equipment.map((e) => {
       const n = countSkills(e);
       return `<a class="tile" href="equipment.html?e=${e.id}">
-        <div class="ico" aria-hidden="true">${esc(e.name.charAt(0))}</div>
         <div><h3>${esc(e.name)}</h3><p>${esc(e.blurb)}</p></div>
         <div class="meta${n ? "" : " soon"}">${n ? `${n} skills<span aria-hidden="true">→</span>` : "Coming soon"}</div>
       </a>`;
