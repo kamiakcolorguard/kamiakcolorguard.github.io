@@ -14,7 +14,7 @@
   const PLAY = '<svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg>';
 
   /* header + footer */
-  const nav = [["index.html", "Home", "home"], ["library.html", "Technique Library", "library"], ["score-sheets.html", "Score sheets", "sheets"], ["staff.html", "Staff", "staff"]];
+  const nav = [["index.html", "Home", "home"], ["library.html", "Technique Library", "library"], ["behind-the-score.html", "Behind the score", "sheets"], ["staff.html", "Staff", "staff"]];
   const current = ["equipment", "block"].includes(page) ? "library" : page;
   document.getElementById("top").innerHTML = `
     <div class="wrap"><div class="top-inner">
