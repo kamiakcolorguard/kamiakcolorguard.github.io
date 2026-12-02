@@ -69,7 +69,7 @@ html{scroll-padding-top:156px}
 }
 
 /* level control */
-.lv{margin-top:22px;max-width:560px;border-radius:22px}
+.lv{margin-top:22px;max-width:560px;border-radius:22px;position:static!important}
 .lv button{min-height:56px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1px;border-radius:18px;line-height:1.15}
 .lv button b{font-weight:600;font-size:15px}
 .lv button small{font-size:12px;font-weight:500;opacity:.75}
@@ -157,6 +157,32 @@ html{scroll-padding-top:156px}
 .doc-frame iframe{width:100%;height:100%;border:0;display:block}
 .doc-hint{margin:12px 2px 80px;font-size:14px;color:var(--faint)}
 @media(max-width:600px){.doc-btns .btn{flex:1 1 100%}.doc-frame{height:70vh;border-radius:var(--r-md)}}
+
+/* skill tables: everything visible at a glance */
+.sg-wrap{margin-top:14px;overflow-x:auto;-webkit-overflow-scrolling:touch;border-radius:var(--r-md);border:1px solid var(--edge);background:rgba(10,5,20,.3);box-shadow:0 20px 50px -20px rgba(0,0,0,.55)}
+.sg{width:100%;min-width:900px;border-collapse:separate;border-spacing:0;font-size:14px;line-height:1.5}
+.sg thead th{position:sticky;top:0;text-align:left;font-size:12px;font-weight:600;color:var(--sand);padding:12px 14px;background:#2a1a47;border-bottom:1px solid var(--edge)}
+.sg th[scope=row],.sg thead th:first-child{position:sticky;left:0;z-index:1}
+.sg thead th:first-child{z-index:2}
+.sg td,.sg th[scope=row]{vertical-align:top;padding:14px;border-top:1px solid rgba(255,255,255,.08);color:var(--soft)}
+.sg th[scope=row]{width:190px;text-align:left;font-weight:400;background:#22143c;box-shadow:1px 0 0 rgba(255,255,255,.08)}
+.sg td:nth-child(2){width:34%}
+.sg td:nth-child(3){width:20%}
+.sg .nm{display:block;font-weight:600;font-size:15px;color:var(--ink);letter-spacing:-.01em}
+.sg .sub{display:block;font-size:12px;color:var(--lilac);font-weight:500;margin-top:2px}
+.sg .comps{margin-top:8px;font-size:13px}
+.sg .comps ul{margin:0;padding-left:16px}
+.sg .comps li{margin:0}
+.sg p{margin:0 0 8px}
+.sg p:last-child{margin:0}
+.sg strong{color:var(--ink);font-weight:600}
+.sg .dash{color:var(--faint)}
+.sg .grp-row th{text-align:left;padding:10px 14px;font-size:12px;font-weight:600;color:var(--sand);background:rgba(255,255,255,.06);border-top:1px solid var(--edge)}
+.sg tbody tr:target td,.sg tbody tr:target th[scope=row]{background:rgba(185,168,230,.16)}
+.sg-hint{margin:8px 2px 0;font-size:12px;color:var(--faint)}
+@media(min-width:1100px){.sg-hint{display:none}}
+.sg .grp-row th span{position:sticky;left:14px}
+@media(max-width:600px){.sg{min-width:780px;font-size:13.5px}.sg th[scope=row]{width:118px;padding:12px 10px}.sg td{padding:12px}.sg .nm{font-size:14px}}
 </style>
 </head>
 <body data-page="staff">
