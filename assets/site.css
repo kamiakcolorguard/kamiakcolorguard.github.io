@@ -211,3 +211,15 @@ h1,h2,h3{font-family:Newsreader,"Iowan Old Style",Georgia,serif;font-weight:300;
 }
 @supports not ((backdrop-filter:blur(1px)) or (-webkit-backdrop-filter:blur(1px))){.sheet{background:rgba(33,18,61,.97)}}
 .sheet-soon{margin:0;padding:14px;border-radius:var(--r-sm);border:1px dashed rgba(255,255,255,.18);font-size:14px;color:var(--faint);text-align:center}
+/* home screen app: keep clear of the notch and home bar */
+.top{padding-top:calc(14px + env(safe-area-inset-top))}
+.levelbar{top:calc(86px + env(safe-area-inset-top))}
+.foot .wrap{padding-bottom:calc(32px + env(safe-area-inset-bottom))}
+.wrap{padding-left:max(22px, env(safe-area-inset-left));padding-right:max(22px, env(safe-area-inset-right))}
+.install{display:flex;align-items:center;gap:16px;margin-top:16px;padding:16px 16px 16px 20px;border-radius:var(--r-md)}
+.install[hidden]{display:none}
+.install img{flex:none;width:44px;height:44px;border-radius:11px}
+.install p{margin:0;flex:1;font-size:15px;color:var(--soft)}
+.install p b{display:block;color:var(--ink);font-weight:600}
+.install .btn{min-height:42px;padding:0 18px;font-size:14px}
+.install .x{flex:none;width:36px;height:36px;border:0;border-radius:50%;background:rgba(255,255,255,.08);color:var(--soft);font-size:20px;line-height:1;cursor:pointer}

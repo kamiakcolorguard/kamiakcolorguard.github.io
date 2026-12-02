@@ -14,7 +14,7 @@
   const PLAY = '<svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg>';
 
   /* header + footer */
-  const nav = [["index.html", "Home", "home"], ["library.html", "Technique Library", "library"], ["staff.html", "Staff", "staff"]];
+  const nav = [["index.html", "Home", "home"], ["library.html", "Technique Library", "library"], ["behind-the-score.html", "Behind the score", "sheets"], ["staff.html", "Staff", "staff"]];
   const current = ["equipment", "block"].includes(page) ? "library" : page;
   document.getElementById("top").innerHTML = `
     <div class="wrap"><div class="top-inner">
@@ -226,3 +226,30 @@
     sync();
   }
 }
+
+/* home screen app: register the service worker (it never caches the staff page) */
+if ("serviceWorker" in navigator && location.protocol === "https:") {
+  window.addEventListener("load", () => navigator.serviceWorker.register("/sw.js").catch(() => {}));
+}
+
+/* home page: a quiet hint to add the site to your home screen */
+(() => {
+  const box = document.getElementById("install");
+  if (!box) return;
+  const standalone = matchMedia("(display-mode: standalone)").matches || navigator.standalone;
+  let dismissed = false;
+  try { dismissed = localStorage.getItem("kcg-install-dismissed") === "1"; } catch (e) {}
+  if (standalone || dismissed) return;
+  const ios = /iphone|ipad|ipod/i.test(navigator.userAgent) || (navigator.platform === "MacIntel" && navigator.maxTouchPoints > 1);
+  const show = (text, button) => {
+    box.innerHTML = `<img src="assets/icons/apple-touch-icon.png" alt=""><p><b>Keep it on your home screen</b>${text}</p>${button || ""}<button type="button" class="x" aria-label="Dismiss">&times;</button>`;
+    box.hidden = false;
+    box.querySelector(".x").addEventListener("click", () => { box.hidden = true; try { localStorage.setItem("kcg-install-dismissed", "1"); } catch (e) {} });
+  };
+  if (ios) { show("In Safari, tap Share, then Add to Home Screen."); return; }
+  window.addEventListener("beforeinstallprompt", (ev) => {
+    ev.preventDefault();
+    show("Open the library like an app, right from your phone.", '<button type="button" class="btn light">Add</button>');
+    box.querySelector(".btn").addEventListener("click", () => { ev.prompt(); ev.userChoice.finally(() => { box.hidden = true; }); });
+  });
+})();
