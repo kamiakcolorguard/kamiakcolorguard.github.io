@@ -55,7 +55,7 @@ h1,h2,h3{font-family:Newsreader,"Iowan Old Style",Georgia,serif;font-weight:300;
 }
 
 /* hero */
-.hero .wrap{display:flex;flex-wrap:wrap;align-items:center;gap:48px;padding-top:72px;padding-bottom:80px}
+.hero .wrap{display:flex;flex-wrap:wrap;align-items:center;gap:48px;padding-top:120px;padding-bottom:96px}
 .hero-copy{flex:999 1 460px}
 .pill{display:inline-flex;align-items:center;gap:8px;padding:7px 14px;border-radius:999px;font-size:13px;font-weight:500;color:var(--soft);
   background:rgba(255,255,255,.08);border:1px solid var(--edge);-webkit-backdrop-filter:var(--blur);backdrop-filter:var(--blur)}
@@ -78,7 +78,7 @@ h1,h2,h3{font-family:Newsreader,"Iowan Old Style",Georgia,serif;font-weight:300;
 .btn.light{background:var(--silver);color:var(--aub);box-shadow:inset 0 1px 0 #fff,0 10px 30px -10px rgba(185,168,230,.6)}
 .btn.ghost,.btn.soft{color:var(--ink);background:rgba(255,255,255,.08);border:1px solid var(--edge);box-shadow:inset 0 1px 0 var(--edge-hi);-webkit-backdrop-filter:var(--blur);backdrop-filter:var(--blur)}
 .btn.solid{background:var(--purple);color:#fff}
-@media(max-width:600px){.hero .wrap{padding-top:40px;padding-bottom:48px;gap:32px}.hero-art{order:-1}.lens{width:200px}.btns .btn{flex:1 1 100%}}
+@media(max-width:600px){.hero .wrap{padding-top:56px;padding-bottom:56px;gap:36px}.hero-art{order:-1}.lens{width:200px}.btns .btn{flex:1 1 100%}}
 
 /* sections */
 .section{padding:40px 0 80px}
