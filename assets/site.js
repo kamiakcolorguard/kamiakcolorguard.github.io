@@ -66,6 +66,32 @@
     }).join("");
   }
 
+  /* home: show of the month (hidden until it has a video) */
+  const sotmEl = document.getElementById("sotm");
+  const sm = D.showOfTheMonth;
+  if (sotmEl && sm && ytId(sm.video)) {
+    const items = (a) => (a || []).filter(Boolean);
+    const look = items(sm.lookFor), favs = items(sm.favorites);
+    const title = sm.guard || sm.show || "This month's show";
+    const sub = [sm.guard && sm.show ? `<em>${esc(sm.show)}</em>` : "", esc(sm.year || "")].filter(Boolean).join(" · ");
+    const block = (h, a) => a.length ? `<div class="sotm-note"><h3>${h}</h3><ul>${a.map((t) => `<li>${esc(t)}</li>`).join("")}</ul></div>` : "";
+    sotmEl.innerHTML = `
+      <div class="sotm-card glass">
+        <div class="sotm-top">
+          <div class="player">${playerHTML(ytId(sm.video), `${title}${sm.show && sm.guard ? `, ${sm.show}` : ""}`)}</div>
+          <div class="sotm-txt">
+            <div class="eyebrow">${esc(sm.label || "Show of the month")}${sm.month ? ` · ${esc(sm.month)}` : ""}</div>
+            <h2>${esc(title)}</h2>
+            ${sub ? `<p class="sotm-sub">${sub}</p>` : ""}
+            <p class="sotm-lede">Watch this one on your own sometime this month. Here are a few notes from staff to go with it.</p>
+            ${sm.about ? `<p class="sotm-about">${esc(sm.about)}</p>` : ""}
+          </div>
+        </div>
+        ${look.length || favs.length ? `<div class="sotm-notes">${block("What to watch for", look)}${block("Staff favorites", favs)}</div>` : ""}
+      </div>`;
+    sotmEl.hidden = false;
+  }
+
   const blockEl = document.getElementById("block-player");
   if (blockEl) mountPlayer(blockEl, D.block);
 
