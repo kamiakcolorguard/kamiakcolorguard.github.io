@@ -1,7 +1,7 @@
 {
   "name": "Kamiak Color Guard",
-  "short_name": "KCG",
-  "description": "Kamiak Color Guard technique library: reference videos for every skill, Level 1 to Level 3.",
+  "short_name": "Kamiak Guard",
+  "description": "Kamiak Color Guard: the technique library, Behind the score and the show of the month.",
   "id": "/",
   "start_url": "/index.html?source=homescreen",
   "scope": "/",
