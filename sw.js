@@ -2,15 +2,15 @@
    Keeps the student pages quick to open from the home screen.
    The staff page is never cached or handled here: requests for it go
    straight to the network, so it always loads fresh and locked. */
-const VERSION = "kcg-v3";
+const VERSION = "kcg-v4";
 const CORE = [
   "/",
   "/index.html",
   "/library.html",
   "/equipment.html",
   "/assets/site.css?v=13",
-  "/assets/site.js?v=13",
-  "/assets/data.js?v=12",
+  "/assets/site.js?v=14",
+  "/assets/data.js?v=13",
   "/assets/knight-shield.png",
   "/assets/drill/home.svg",
   "/assets/drill/library.svg",
