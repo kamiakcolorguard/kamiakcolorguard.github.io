@@ -13,8 +13,8 @@
   While focus is empty, the panel shows "Coming soon" in that spot.
 
   SHOW OF THE MONTH (home page)
-  Once a month, fill in showOfTheMonth below. The section stays hidden
-  on the home page until "video" has a YouTube link in it. Any note
+  Once a month, fill in showOfTheMonth below. Until "video" has a
+  YouTube link in it, the home page shows a "Coming soon" card. Any note
   left empty ("" or []) is simply left off the page.
     label      the section name shown above the show
     month      e.g. "January 2027"
